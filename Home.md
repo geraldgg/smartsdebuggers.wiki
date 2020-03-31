@@ -69,7 +69,15 @@ At first the image is black, because only two colors out of 256 possible, are us
 
 ## Better display of arrays
 Arrays that are dynamically allocated are displayed as pointers in debugger.
+In the example below, UtilsList->field is a malloc-ed pointer to an array of char*. Standard debugging gives only the first element.
 
+![UtilsList->field view without natvis](images/no-array.PNG)
+
+To add UtilsList in natvis and display field as an array, use a Synthetic that contains an ArrayItems, size of array is known (n_var). Using Synthetic will allow to make the field expandable, as a normal array :
+
+![UtilsList->field view without natvis](images/natvisarray.PNG)
+
+![UtilsList->field view with natvis](images/array.png)
 
 ## Showing APIImage in Image Watch
 Now we have another internal image format (a single pane with a succession of RGB values triplets) that we want to display. Using another Natvis, we can instruct debugger to call same Image Watch with this new structure.
