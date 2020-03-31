@@ -38,10 +38,35 @@ With the configuration file, the instance display string contains "MySize" inste
 ![Vector instance display string with natvis](images/STL-WithNatvis1.png)
 
 Detailed view does not change much from original one, but if you add instance in 'watcher' panel, you can choose the 'simple' view by adding `, view(simple)` after the instance name. In this view the Size and Capacity member has been removed as instructed by natvis file.
+![Vector instance detailed view with natvis](images/STL-WithNatvis2.png)
 
 The same technique can be used to rename members, change displayed values and more. See [Microsoft page on Natvis](https://docs.microsoft.com/fr-fr/visualstudio/debugger/create-custom-views-of-native-objects?view=vs-2017&redirectedfrom=MSDN) for much more details on what can be done with natvis.
 
 The next sample shows how to use natvis to call external extension.
+
+## Changing how utils.img are displayed
+
+In our use case we have a data structure containing an image in a internal format (3 planes for each RGB color). The idea is to write a natvis asking debugger to call Image Watch extension and adding sufficient information in natvis so that Image Watch knows how to display it.
+
+Without natvis the utils.img data instance looks like:
+![utilsImg detailed view without natvis](images/UtilsIMG-WithoutNatvis1.png)
+
+In details:
+![utilsImg detailed view without natvis](images/UtilsIMG-WithoutNatvis2.png)
+
+When using natvis, the summary looks like this:
+![UtilsImg summary with natvis](images/UtilsIMG-WithNatvis1b.png)
+
+In the summary there is a little icon representing a magnifying glass. Menu `Add to Image Watch` appears when clicking on it.
+![UtilsImg summary with natvis, Image watch opened](images/UtilsIMG-WithNatvis1.png)
+
+At first the image is black, because only two colors out of 256 possible, are used. Use local menu `Auto Maximize Contrast`...
+![Local menu](images/UtilsIMG-InImageWatch-MaximiseContrast.png)
+
+... to see the image properly.
+![Image properly displayed in Image Watch](images/UtilsIMG-InImageWatch-MaximiseContrastDone.png)
+
+
 
 
 
