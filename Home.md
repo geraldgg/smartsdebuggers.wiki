@@ -1,8 +1,8 @@
 Welcome to the SmartsDebuggers wiki!
 
 Visual studio propose a lot of tools to enhance debugging experience.
-Purpose of this project is to make you discover some of these tools, our main goal being to display image buffers directly during debug:
-* Natvis files: These are XML configuration files, interpreted by debugger to:
+This projects show how to display image contained in some data structure during debug, using two of these tools:
+* Natvis files: these are XML configuration files, interpreted by debugger to:
    * Change how specific data types are displayed:
       * Define the "display string", i.e. the string summarizing data content
       * Create a specific detailed view
@@ -10,7 +10,7 @@ Purpose of this project is to make you discover some of these tools, our main go
          * Regroup fields
          * Add pseudo fields containing computed values
    * Associated external viewer to data types.
-* Image watch extension: this a generic extension to display image data. It can be used freely but is not open source and cannot be distributed here.
+* Image watch extension: this is a generic extension to display image data.
 
 ## Setup
 * Natvis files:
@@ -24,6 +24,7 @@ Simply copy all *.natvis files inside `C:\Users\<username>\Documents\Visual Stud
 4. Type in "Image watch" in search box
 ![Extension window](images/menu-Extentions-ImageWatch.png)
 If extension is not yet installed, click the "Download" button.
+Note: This extension can be used freely but is not open source (source is not available).
 
 ## Changing how Vector values are displayed: stl.natvis
 Natvis file are simple xml files giving instructions to debugger on how to display chosen data type.
@@ -66,7 +67,21 @@ At first the image is black, because only two colors out of 256 possible, are us
 ... to see the image properly.
 ![Image properly displayed in Image Watch](images/UtilsIMG-InImageWatch-MaximiseContrastDone.png)
 
+## Showing APIImage in Image Watch
+Now we have another internal image format (a single pane with a succession of RGB values triplet) that we want to display. Using another Natvis, we can instruct debugger to call same Image Watche with this new structure.
 
+![API Image inside Image Watcher](images/ImgFormat-WithNatvis3ImageWatch.png)
+
+
+***
+
+## Going further...
+
+Is it possible to integrate image display further ? By designing our own extension with specific feature for example ?
+
+Well we try, hard, during two days. While this is surely possible, it require more knowledge on MSDev debugger that we can acquire in such a short time.
+
+Maybe next time!
 
 
 
