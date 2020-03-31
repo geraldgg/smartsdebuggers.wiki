@@ -55,7 +55,7 @@ In details:
 ![utilsImg detailed view without natvis](images/UtilsIMG-WithoutNatvis2.png)
 
 When using natvis, the summary looks like this:
-![UtilsImg summary with natvis](images/UtilsIMG-WithNatvis1b.png)
+![UtilsImg summary with natvis](images/UtilsIMG-WithNatvis1B.png)
 
 In the summary there is a little icon representing a magnifying glass. Menu `Add to Image Watch` appears when clicking on it.
 ![UtilsImg summary with natvis, Image watch opened](images/UtilsIMG-WithNatvis1.png)
