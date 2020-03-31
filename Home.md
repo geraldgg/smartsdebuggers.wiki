@@ -68,7 +68,7 @@ At first the image is black, because only two colors out of 256 possible, are us
 ![Image properly displayed in Image Watch](images/UtilsIMG-InImageWatch-MaximiseContrastDone.png)
 
 ## Showing APIImage in Image Watch
-Now we have another internal image format (a single pane with a succession of RGB values triplet) that we want to display. Using another Natvis, we can instruct debugger to call same Image Watche with this new structure.
+Now we have another internal image format (a single pane with a succession of RGB values triplets) that we want to display. Using another Natvis, we can instruct debugger to call same Image Watch with this new structure.
 
 ![API Image inside Image Watcher](images/ImgFormat-WithNatvis3ImageWatch.png)
 
