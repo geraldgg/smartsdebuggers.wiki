@@ -26,7 +26,7 @@ Simply copy all *.natvis files inside `C:\Users\<username>\Documents\Visual Stud
 If extension is not yet installed, click the "Download" button.
 Note: This extension can be used freely but is not open source (source is not available).
 
-## Changing how Vector values are displayed: stl.natvis
+## Changing how std::vector values are displayed: stl.natvis
 Natvis file are simple xml files giving instructions to debugger on how to display chosen data type.
 For example let change how instance of std::vector are displayed using stl.natvis file. Simply open it in notepad++ to see full code...
 ![stl.natviz xml file content](images/STL-natvis.png)
@@ -45,7 +45,7 @@ The same technique can be used to rename members, change displayed values and mo
 
 The next sample shows how to use natvis to call external extension.
 
-## Changing how utils.img are displayed
+## Changing how UtilsImg are displayed
 
 In our use case we have a data structure containing an image in a internal format (3 planes for each RGB color). The idea is to write a natvis asking debugger to call Image Watch extension and adding sufficient information in natvis so that Image Watch knows how to display it.
 
