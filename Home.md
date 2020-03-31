@@ -26,29 +26,24 @@ Simply copy all *.natvis files inside `C:\Users\<username>\Documents\Visual Stud
 If extension is not yet installed, click the "Download" button.
 
 ## Changing how Vector values are displayed: stl.natvis
-Natvis file are simple xml file. You may create as many natvis file as you want to 
+Natvis file are simple xml files giving instructions to debugger on how to display chosen data type.
+For example let change how instance of std::vector are displayed using stl.natvis file. Simply open it in notepad++ to see full code...
+![stl.natviz xml file content](images/STL-natvis.png)
 
-`<?xml version="1.0" encoding="utf-8"?>
-<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
-  <Type Name="std::vector&lt;&gt;">
-    <UIVisualizer ServiceId="{5452AFEA-3DF6-46BB-9177-C0B08F318025}" Id="1" />
-  </Type>
+The 'Type' tag defines the data type to which the rule applies, here any `std::vector<*>` i.e. vector for any template type.
+This configuration file does not change much, without stl.natvis a std::vector instance is displayed like this.
+![How std::vector are displayed without natvis](images/STL-WithoutNatvis.png)
 
-  <Type Name="std::vector&lt;*&gt;">
-    <Intrinsic Name="size" Expression="_Mypair._Myval2._Mylast - _Mypair._Myval2._Myfirst" />
-    <Intrinsic Name="capacity" Expression="_Mypair._Myval2._Myend - _Mypair._Myval2._Myfirst" />
-    <DisplayString>{{ MySize={size()} }}</DisplayString>
-    <Expand>
-      <Item Name="[capacity]" ExcludeView="simple">capacity()</Item>
-      <Item Name="[allocator]" ExcludeView="simple">_Mypair</Item>
-      <ArrayItems>
-        <Size>size()</Size>
-        <ValuePointer>_Mypair._Myval2._Myfirst</ValuePointer>
-      </ArrayItems>
-    </Expand>
-  </Type>
+With the configuration file, the instance display string contains "MySize" instead of "size":
+![Vector instance display string with natvis](images/STL-WithNatvis1.png)
 
-</AutoVisualizer>
-`
+Detailed view does not change much from original one, but if you add instance in 'watcher' panel, you can choose the 'simple' view by adding `, view(simple)` after the instance name. In this view the Size and Capacity member has been removed as instructed by natvis file.
+
+The same technique can be used to rename members, change displayed values and more. See [Microsoft page on Natvis](https://docs.microsoft.com/fr-fr/visualstudio/debugger/create-custom-views-of-native-objects?view=vs-2017&redirectedfrom=MSDN) for much more details on what can be done with natvis.
+
+The next sample shows how to use natvis to call external extension.
+
+
+
 
 
