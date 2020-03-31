@@ -25,4 +25,30 @@ Simply copy all *.natvis files inside `C:\Users\<username>\Documents\Visual Stud
 ![Extension window](images/menu-Extentions-ImageWatch.png)
 If extension is not yet installed, click the "Download" button.
 
+## Changing how Vector values are displayed: stl.natvis
+Natvis file are simple xml file. You may create as many natvis file as you want to 
+
+`<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+  <Type Name="std::vector&lt;&gt;">
+    <UIVisualizer ServiceId="{5452AFEA-3DF6-46BB-9177-C0B08F318025}" Id="1" />
+  </Type>
+
+  <Type Name="std::vector&lt;*&gt;">
+    <Intrinsic Name="size" Expression="_Mypair._Myval2._Mylast - _Mypair._Myval2._Myfirst" />
+    <Intrinsic Name="capacity" Expression="_Mypair._Myval2._Myend - _Mypair._Myval2._Myfirst" />
+    <DisplayString>{{ MySize={size()} }}</DisplayString>
+    <Expand>
+      <Item Name="[capacity]" ExcludeView="simple">capacity()</Item>
+      <Item Name="[allocator]" ExcludeView="simple">_Mypair</Item>
+      <ArrayItems>
+        <Size>size()</Size>
+        <ValuePointer>_Mypair._Myval2._Myfirst</ValuePointer>
+      </ArrayItems>
+    </Expand>
+  </Type>
+
+</AutoVisualizer>
+`
+
 
