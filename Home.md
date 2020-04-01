@@ -67,7 +67,7 @@ At first the image is black, because only two colors out of 256 possible, are us
 ... to see the image properly.
 ![Image properly displayed in Image Watch](images/UtilsIMG-InImageWatch-MaximiseContrastDone.png)
 
-## Better display of arrays
+## Better display of C-style arrays
 Arrays that are dynamically allocated are displayed as pointers in debugger.
 In the example below, UtilsList->field is a malloc-ed pointer to an array of char*. Standard debugging gives only the first element.
 
