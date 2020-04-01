@@ -2,9 +2,10 @@
 [Setup](#setup)  
 [Changing how std::vector values are displayed](#vector)  
 [Changing how UtilsImg are displayed](#utilsimg)  
-[Better display of C-style arrays](#arrays)
+[Better display of C-style arrays](#arrays)  
 [Showing APIImage in Image Watch](#apiimage)  
 [Going further](#further)  
+[Links](#links)  
 
 Visual studio propose a lot of tools to enhance debugging experience.
 This projects show how to display image contained in some data structure during debug, using two of these tools:
@@ -114,7 +115,15 @@ Well we try, hard, during two days. While this is surely possible, it require mo
 
 Maybe next time!
 
+<a name="links"/>
 
-
+## Links 
+https://docs.microsoft.com/en-us/visualstudio/debugger/viewing-data-in-the-debugger?view=vs-2019
+https://imagewatch.azurewebsites.net/ImageWatchHelp/ImageWatchHelp.htm
+https://marketplace.visualstudio.com/items?itemName=VisualCPPTeam.ImageWatch2017
+https://sourceforge.net/projects/nativeviewer/
+https://code.visualstudio.com/docs/cpp/natvis
+https://github.com/ershovdz/HabraLineDebugVisualizer
+https://web.archive.org/web/20140811224623/https://code.msdn.microsoft.com/Writing-graphical-debugger-a17e3d75/view/SourceCode#content
 
 
