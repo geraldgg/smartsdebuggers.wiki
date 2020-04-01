@@ -1,4 +1,10 @@
-Welcome to the SmartsDebuggers wiki!
+##### Table of Contents  
+[Setup](#setup)  
+[Changing how std::vector values are displayed](#vector)  
+[Changing how UtilsImg are displayed](#utilsimg)  
+[Better display of C-style arrays](#arrays)
+[Showing APIImage in Image Watch](#apiimage)  
+[Going further](#further)  
 
 Visual studio propose a lot of tools to enhance debugging experience.
 This projects show how to display image contained in some data structure during debug, using two of these tools:
@@ -11,6 +17,8 @@ This projects show how to display image contained in some data structure during 
          * Add pseudo fields containing computed values
    * Associated external viewer to data types.
 * Image watch extension: this is a generic extension to display image data.
+
+<a name="setup"/>
 
 ## Setup
 * Natvis files:
@@ -25,6 +33,8 @@ Simply copy all *.natvis files inside `C:\Users\<username>\Documents\Visual Stud
 ![Extension window](images/menu-Extentions-ImageWatch.png)
 If extension is not yet installed, click the "Download" button.
 Note: This extension can be used freely but is not open source (source is not available).
+
+<a name="vector"/>
 
 ## Changing how std::vector values are displayed: stl.natvis
 Natvis file are simple xml files giving instructions to debugger on how to display chosen data type.
@@ -44,6 +54,8 @@ Detailed view does not change much from original one, but if you add instance in
 The same technique can be used to rename members, change displayed values and more. See [Microsoft page on Natvis](https://docs.microsoft.com/fr-fr/visualstudio/debugger/create-custom-views-of-native-objects?view=vs-2017&redirectedfrom=MSDN) for much more details on what can be done with natvis.
 
 The next sample shows how to use natvis to call external extension.
+
+<a name="utilsimg"/>
 
 ## Changing how UtilsImg are displayed
 
@@ -67,6 +79,8 @@ At first the image is black, because only two colors out of 256 possible, are us
 ... to see the image properly.
 ![Image properly displayed in Image Watch](images/UtilsIMG-InImageWatch-MaximiseContrastDone.png)
 
+<a name="arrays"/>
+
 ## Better display of C-style arrays
 Arrays that are dynamically allocated are displayed as pointers in debugger.
 In the example below, UtilsList->field is a malloc-ed pointer to an array of char*. Standard debugging gives only the first element.
@@ -79,13 +93,18 @@ To add UtilsList in natvis and display field as an array, use a Synthetic that c
 
 ![UtilsList->field view with natvis](images/array.png)
 
+<a name="apiimage"/>
+
 ## Showing APIImage in Image Watch
+
 Now we have another internal image format (a single pane with a succession of RGB values triplets) that we want to display. Using another Natvis, we can instruct debugger to call same Image Watch with this new structure.
 
 ![API Image inside Image Watcher](images/ImgFormat-WithNatvis3ImageWatch.png)
 
 
 ***
+
+<a name="further"/>
 
 ## Going further...
 
